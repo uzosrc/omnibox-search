@@ -1,23 +1,20 @@
-# Dependencies
-node_modules/
-
-# Build Outputs
+# General
 dist/
 
-# Cache
-*.tsbuildinfo
-.eslintcache
+# Node.js
+node_modules/
 
 # WXT
 .wxt/
 
 # Lefthook
-.lefthook-local.yml
+.lefthook-local/
+.config/lefthook-local.yml
 
 # Visual Studio Code
 .vscode/*
+!.vscode/*.code-snippets
+!.vscode/extensions.json
+!.vscode/launch.json
 !.vscode/settings.json
 !.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-!.vscode/*.code-snippets

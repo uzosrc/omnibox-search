@@ -1,122 +1,84 @@
-import Browser from 'webextension-polyfill'
+import { buildNpmSearchUrl, getSearchResults } from "../lib/npm.ts"
+import { buildDefaultSuggestion, buildSuggestResult } from "../lib/omnibox.ts"
+
+const packageURLCache = new Map<string, URL>()
+
+const suggestResultCache = new Map<string, Browser.omnibox.SuggestResult[]>()
 
 export default defineBackground({
-  type: 'module',
+  type: "module",
   main() {
-    Browser.omnibox.onInputChanged.addListener((text, suggest) => {
-      Browser.omnibox.setDefaultSuggestion({
-        description: text
-          || (import.meta.env.CHROME ? '&lt;Enter Search Keywords&gt;' : '<Enter Search Keywords>'),
-      })
+    browser.omnibox.onInputChanged.addListener(async (text, suggest) => {
+      await browser.omnibox.setDefaultSuggestion(buildDefaultSuggestion(text))
 
-      if (text.length < 2 || text.length > 64) {
-        return
+      if (text.length >= 2 && text.length <= 64) {
+        let suggestResults: Browser.omnibox.SuggestResult[]
+        const cachedSuggestResults = suggestResultCache.get(text)
+        if (cachedSuggestResults) {
+          suggestResults = cachedSuggestResults
+        } else {
+          const searchResults = await getSearchResults(text)
+          for (const result of searchResults) {
+            packageURLCache.set(result.name, result.url)
+          }
+          suggestResults = searchResults.map(result => buildSuggestResult(result, text))
+          suggestResultCache.set(text, suggestResults)
+
+          /* const exactlyMatchingResult = searchResults.find(result => result.name === text)
+          if (exactlyMatchingResult) {
+            await browser.omnibox.setDefaultSuggestion({
+              description: exactlyMatchingResult.description
+                ? `<match>${exactlyMatchingResult.name}</match><dim> - ${escapeHtml(exactlyMatchingResult.description)}</dim>`
+                : `<match>${exactlyMatchingResult.name}</match>`,
+            })
+          } */
+        }
+
+        let defaultResult: Browser.omnibox.DefaultSuggestResult | undefined
+
+        let filteredSuggestResults = suggestResults.filter(result => {
+          if (result.content === text) {
+            defaultResult = { description: result.description }
+            return false
+          }
+          return true
+        })
+
+        if (defaultResult) {
+          await browser.omnibox.setDefaultSuggestion(defaultResult)
+        }
+
+        suggest(filteredSuggestResults)
       }
-
-      getSearchResult(text)
-        .then(suggest)
     })
 
-    Browser.omnibox.onInputEntered.addListener((text, disposition) => {
+    browser.omnibox.onInputEntered.addListener((text, disposition) => {
       if (!text) {
         return
       }
 
-      const url = `https://www.npmjs.com/search?q=${text}`
+      const url = (packageURLCache.get(text) ?? buildNpmSearchUrl(text)).toString()
 
       switch (disposition) {
-        case 'currentTab':
-          Browser.tabs.update({ url })
+        case "currentTab":
+          void browser.tabs.update({ url })
           break
-        case 'newForegroundTab':
-          Browser.tabs.create({ url })
+        case "newForegroundTab":
+          void browser.tabs.create({ url })
           break
-        case 'newBackgroundTab':
-          Browser.tabs.create({ url, active: false })
+        case "newBackgroundTab":
+          void browser.tabs.create({ url, active: false })
           break
       }
     })
+
+    // Set the default suggestion when the omnibox input is started
+    /* browser.omnibox.onInputStarted.addListener(async () => {
+      await browser.omnibox.setDefaultSuggestion({
+        description: import.meta.env.CHROME
+          ? "&lt;Enter Search Keywords&gt;"
+          : "<Enter Search Keywords>",
+      })
+    }) */
   },
 })
-
-async function getSearchResult(text: string):
-Promise<Browser.Omnibox.SuggestResult[]> {
-  const headers = new Headers({ Accept: 'application/json' })
-  const init = { method: 'GET', headers }
-  const url = `https://registry.npmjs.com/-/v1/search?text=${text}&size=10`
-  const request = new Request(url, init)
-
-  const response = await fetch(request)
-  if (response.status !== 200) {
-    return []
-  }
-
-  const searchResult: SearchResult = await response.json()
-
-  const result = searchResult.objects.map((data) => {
-    return {
-      content: data.package.links.npm,
-      description: data.package.description
-        ? `${data.package.name} - ${escapeHtml(data.package.description)}`
-        : data.package.name,
-    }
-  })
-
-  return result
-}
-
-function escapeHtml(text: string): string {
-  return text.replace(/[&<>"'`]/g, (match) => {
-    return {
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      '\'': '&#x27;',
-      '`': '&#x60;',
-    }[match] || match
-  })
-}
-
-interface SearchResult {
-  readonly objects: {
-    readonly package: {
-      readonly name: string
-      readonly version: string
-      readonly description?: string
-      readonly keywords: string[]
-      readonly date: string
-      readonly links: {
-        readonly npm: string
-        readonly homepage?: string
-        readonly repository?: string
-        readonly bugs?: string
-      }
-      readonly publisher: {
-        readonly email: string
-        readonly username: string
-      }
-      readonly maintainers: {
-        readonly email: string
-        readonly username: string
-      }[]
-      readonly license?: string
-    }
-    readonly score: {
-      readonly final: number
-      readonly detail: {
-        readonly quality: number
-        readonly popularity: number
-        readonly maintenance: number
-      }
-    }
-    readonly searchScore: number
-    readonly downloads: {
-      readonly monthly: number
-      readonly weekly: number
-    }
-    readonly dependents: number
-  }[]
-  readonly total: number
-  readonly time: string
-}

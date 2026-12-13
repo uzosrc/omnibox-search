@@ -1,32 +1,27 @@
 {
+  "$schema": "https://www.schemastore.org/package",
   "name": "omnibox-search",
+  "private": true,
   "description": "Web browser extensions for omnibox searching.",
   "license": "Unlicense",
-  "scripts": {
-    "check": "lefthook run check",
-    "fix": "lefthook run fix"
-  },
-  "devDependencies": {
-    "@commitlint/cli": "^20.1.0",
-    "@commitlint/config-conventional": "^20.0.0",
-    "@eslint/compat": "^1.4.1",
-    "@eslint/css": "^0.14.1",
-    "@eslint/js": "^9.39.1",
-    "@eslint/json": "^0.14.0",
-    "@eslint/markdown": "^7.5.1",
-    "@stylistic/eslint-plugin": "^5.5.0",
-    "@tsconfig/node-lts": "^22.0.3",
-    "@tsconfig/recommended": "^1.0.12",
-    "@typescript/native-preview": "^7.0.0-dev.20251112.1",
-    "editorconfig-checker": "^6.1.1",
-    "eslint": "^9.39.1",
-    "eslint-plugin-react": "^7.37.5",
-    "lefthook": "^2.0.3",
-    "typescript-eslint": "^8.46.4"
-  },
-  "private": true,
   "workspaces": [
-    "packages/*"
+    "./packages/*"
   ],
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@commitlint/config-validator": "21.3.0",
+    "@tsconfig/recommended": "1.0.14",
+    "@tsconfig/strictest": "2.0.9",
+    "editorconfig-checker": "7.0.0",
+    "fallow": "3.53.0",
+    "lefthook": "2.3.2",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "tombi": "1.11.4",
+    "tsrs": "7.1.0-rc.2",
+    "web-ext": "10.9.0",
+    "wxt": "0.21.5"
+  }
 }

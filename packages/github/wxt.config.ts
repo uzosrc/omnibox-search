@@ -1,12 +1,11 @@
-import { defineConfig } from 'wxt'
+import { defineConfig } from "wxt"
 
 export default defineConfig({
-  srcDir: 'src',
-  outDir: 'dist',
-  modules: ['@wxt-dev/webextension-polyfill'],
+  srcDir: "src",
+  outDir: "dist",
   manifest: {
-    name: 'Omnibox Search for GitHub',
-    short_name: 'Search GitHub',
-    omnibox: { keyword: '@gh' },
+    name: "Omnibox Search for GitHub",
+    short_name: "Search GitHub",
+    omnibox: { keyword: "@gh" },
   },
 })

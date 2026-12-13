@@ -1,18 +1,13 @@
 {
+  "$schema": "https://www.schemastore.org/package",
   "name": "@omnibox-search/github",
-  "description": "Search Github in browser omnibox.",
+  "private": true,
+  "description": "Search GitHub in browser omnibox.",
   "license": "Unlicense",
+  "type": "module",
   "scripts": {
+    "build": "wxt build",
     "postinstall": "wxt prepare",
     "start": "wxt"
-  },
-  "dependencies": {
-    "@wxt-dev/webextension-polyfill": "^1.0.0",
-    "webextension-polyfill": "^0.12.0"
-  },
-  "devDependencies": {
-    "wxt": "^0.20.11"
-  },
-  "private": true,
-  "type": "module"
+  }
 }

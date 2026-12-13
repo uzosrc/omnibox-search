@@ -1,0 +1,50 @@
+# $schema: https://www.schemastore.org/github-workflow
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ${{ github.repository }}
+        uses: actions/checkout@v6
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun ci
+
+      - name: editorconfig-checker
+        run: bun run -b ec -format=github-actions
+
+      - name: Tombi (Formatter)
+        run: bun run -b tombi format --check --diagnostics-format=github --error-on-warnings
+
+      - name: Tombi (Linter)
+        run: bun run -b tombi lint --diagnostics-format=github --error-on-warnings
+
+      - name: Oxlint
+        run: bun run -b oxlint -f=github
+
+      - name: Oxfmt
+        run: bun run -b oxfmt --check
+
+      - name: Fallow
+        run: FALLOW_TYPE_AWARE_BACKEND=tsrs bun run -b fallow dead-code
+
+      - name: Build
+        run: bun run --filter '*' build

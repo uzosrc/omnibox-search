@@ -1,0 +1,32 @@
+{
+  "languages": {
+    "JSON": {
+      "format_on_save": "on",
+      "formatter": { "language_server": { "name": "oxfmt" } },
+      "language_servers": ["json-language-server", "oxfmt"],
+    },
+    "JSONC": {
+      "format_on_save": "on",
+      "formatter": { "language_server": { "name": "oxfmt" } },
+      "language_servers": ["json-language-server", "oxfmt"],
+    },
+    "Markdown": {
+      "format_on_save": "on",
+      "formatter": { "language_server": { "name": "oxfmt" } },
+      "language_servers": ["oxfmt"],
+    },
+    "TOML": {
+      "format_on_save": "on",
+      "formatter": { "language_server": { "name": "tombi" } },
+      "language_servers": ["tombi"],
+    },
+    "TypeScript": {
+      "format_on_save": "on",
+      "formatter": [
+        { "code_action": "source.fixAll.oxc" },
+        { "language_server": { "name": "oxfmt" } },
+      ],
+      "language_servers": ["oxfmt", "oxlint", "typescript-ls"],
+    },
+  },
+}

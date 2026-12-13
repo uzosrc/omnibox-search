@@ -1,2 +1,5 @@
-[install.lockfile]
-save = false
+#:schema https://www.schemastore.org/bunfig
+
+[install]
+globalStore = true
+minimumReleaseAge = 259200

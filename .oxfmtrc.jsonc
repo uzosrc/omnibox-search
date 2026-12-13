@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "arrowParens": "avoid",
+  "associations": [
+    { "files": [".vscode/*.json", ".zed/*.json", "**/tsconfig{,.*}.json"], "language": "jsonc" },
+  ],
+  "experimentalOperatorPosition": "start",
+  "ignorePatterns": ["*.toml"],
+  "jsdoc": true,
+  "objectWrap": "collapse",
+  "proseWrap": "never",
+  "semi": false,
+  "sortImports": true,
+}

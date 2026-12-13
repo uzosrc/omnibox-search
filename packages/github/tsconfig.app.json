@@ -1,0 +1,10 @@
+{
+  "$schema": "https://www.schemastore.org/tsconfig",
+  "extends": ["@tsconfig/recommended/tsconfig", "./.wxt/tsconfig", "@tsconfig/strictest/tsconfig"],
+  "include": ["./src", "./.wxt/wxt.d.ts"],
+  "compilerOptions": {
+    "rootDir": "./src",
+    "incremental": true,
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+  },
+}

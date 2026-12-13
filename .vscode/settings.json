@@ -1,37 +1,22 @@
 {
-  "search.exclude": {
-    "**/package-lock.json": true
+  "files.associations": { ".zed/*.json": "jsonc" },
+  "search.exclude": { "**/*.lock": true },
+  "json.schemas": [{ "fileMatch": [".zed/*.json"], "schema": { "allowTrailingCommas": true } }],
+  "yaml.disableSchemaDetection": ".github/workflows/*.yml",
+  "[github-actions-workflow][json][jsonc][markdown]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.formatOnPaste": true,
+    "editor.formatOnSave": true,
   },
-  "eslint.format.enable": true,
-  "typescript.experimental.useTsgo": true,
-  "[css]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
-  },
-  "[github-actions-workflow]": {
-    "editor.defaultFormatter": "redhat.vscode-yaml"
-  },
-  "[javascript]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
-  },
-  "[javascriptreact]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
-  },
-  "[json]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
-  },
-  "[jsonc]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
-  },
-  "[markdown]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  "[toml]": {
+    "editor.defaultFormatter": "tombi-toml.tombi",
+    "editor.formatOnPaste": true,
+    "editor.formatOnSave": true,
   },
   "[typescript]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+    "editor.codeActionsOnSave": { "source.fixAll.oxc": "always" },
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.formatOnPaste": true,
+    "editor.formatOnSave": true,
   },
-  "[typescriptreact]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
-  },
-  "[yaml]": {
-    "editor.defaultFormatter": "redhat.vscode-yaml"
-  }
 }

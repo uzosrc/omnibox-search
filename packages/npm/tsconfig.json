@@ -1,7 +1,5 @@
 {
-  "$schema": "https://json.schemastore.org/tsconfig",
-  "extends": "./.wxt/tsconfig.json",
-  "compilerOptions": {
-    "incremental": true
-  }
+  "$schema": "https://www.schemastore.org/tsconfig",
+  "files": [],
+  "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.config.json" }],
 }

@@ -1,0 +1,33 @@
+# $schema: ./../node_modules/lefthook/schema.json
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: Check Bun lockfile
+      run: bun i --frozen-lockfile --lockfile-only
+
+    - name: editorconfig-checker
+      run: bun run -b ec
+
+    - name: Tombi
+      group:
+        parallel: true
+        jobs:
+          - name: Formatter
+            run: bun run -b tombi format --check --error-on-warnings
+          - name: Linter
+            run: bun run -b tombi lint --error-on-warnings
+
+    - name: Oxc
+      group:
+        parallel: true
+        jobs:
+          - name: Oxlint
+            run: bun run -b oxlint
+          - name: Oxfmt
+            run: bun run -b oxfmt --check
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: bun run -b commitlint --edit $1

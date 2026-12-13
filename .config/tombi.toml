@@ -1,0 +1,4 @@
+#:schema https://www.schemastore.org/tombi
+
+[format.rules]
+line-width = 100
